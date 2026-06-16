@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- =============================================================================
+     RegisterPage.xaml (Fixed - Frame input containers, camera simulation UI)
+     ============================================================================= -->
+<ContentPage
+    x:Class="HypoxiaMonitor.Views.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HypoxiaMonitor.ViewModels"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Title="Daftar Akun"
+    Shell.NavBarIsVisible="True"
+    BackgroundColor="{StaticResource BgPrimary}">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="24,20,24,48" Spacing="16">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="4" Margin="0,0,0,4">
+                <Label Text="DAFTAR AKUN BARU" Style="{StaticResource AppTitleStyle}" FontSize="22"/>
+                <Label Text="Isi data diri, pilih peran, lalu lakukan simulasi scan wajah"
+                       Style="{StaticResource AppSubtitleStyle}" FontSize="12"/>
+            </VerticalStackLayout>
+
+            <!-- ════════════════════════════════════
+                 SEKSI 1 — DATA DIRI
+                 ════════════════════════════════════ -->
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="①" TextColor="{StaticResource AccentCyan}" FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="DATA DIRI" Style="{StaticResource SectionLabelStyle}" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Nama Lengkap -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nama Lengkap" Style="{StaticResource SectionLabelStyle}"/>
+                        <!-- FIXED: Frame menggantikan Border+StrokeShape untuk Windows input compatibility -->
+                        <Frame Style="{StaticResource InputContainerStyle}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Text="👤" TextColor="{StaticResource TextSecondary}"
+                                       FontSize="16" VerticalOptions="Center"/>
+                                <Entry Grid.Column="1"
+                                       Placeholder="Nama sesuai identitas resmi"
+                                       Text="{Binding FullName}"
+                                       Keyboard="Text" ReturnType="Next"
+                                       Style="{StaticResource MedInputStyle}"
+                                       AutomationId="register_fullname_entry"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding FullNameError}"
+                               Style="{StaticResource ErrorLabelStyle}"
+                               IsVisible="{Binding HasFullNameError}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Email" Style="{StaticResource SectionLabelStyle}"/>
+                        <Frame Style="{StaticResource InputContainerStyle}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Text="✉" TextColor="{StaticResource TextSecondary}"
+                                       FontSize="16" VerticalOptions="Center"/>
+                                <Entry Grid.Column="1"
+                                       Placeholder="email@institusi.id"
+                                       Text="{Binding Email}"
+                                       Keyboard="Email" ReturnType="Next"
+                                       Style="{StaticResource MedInputStyle}"
+                                       AutomationId="register_email_entry"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding EmailError}"
+                               Style="{StaticResource ErrorLabelStyle}"
+                               IsVisible="{Binding HasEmailError}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Password -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Password" Style="{StaticResource SectionLabelStyle}"/>
+                        <Frame Style="{StaticResource InputContainerStyle}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="🔒" TextColor="{StaticResource TextSecondary}"
+                                       FontSize="15" VerticalOptions="Center"/>
+                                <Entry Grid.Column="1"
+                                       Placeholder="Min. 8 karakter + huruf besar + angka"
+                                       Text="{Binding Password}"
+                                       IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertBoolConverter}}"
+                                       ReturnType="Next"
+                                       Style="{StaticResource MedInputStyle}"
+                                       AutomationId="register_password_entry"/>
+                                <Button Grid.Column="2"
+                                        Text="{Binding IsPasswordVisible, Converter={StaticResource BoolToEyeTextConverter}}"
+                                        Command="{Binding TogglePasswordVisibilityCommand}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        FontSize="13" Padding="4,0" WidthRequest="36"
+                                        AutomationId="toggle_register_password_btn"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding PasswordError}"
+                               Style="{StaticResource ErrorLabelStyle}"
+                               IsVisible="{Binding HasPasswordError}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Konfirmasi Password -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Konfirmasi Password" Style="{StaticResource SectionLabelStyle}"/>
+                        <Frame Style="{StaticResource InputContainerStyle}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="🔑" TextColor="{StaticResource TextSecondary}"
+                                       FontSize="15" VerticalOptions="Center"/>
+                                <Entry Grid.Column="1"
+                                       Placeholder="Ulangi password Anda"
+                                       Text="{Binding ConfirmPassword}"
+                                       IsPassword="{Binding IsConfirmPasswordVisible, Converter={StaticResource InvertBoolConverter}}"
+                                       ReturnType="Done"
+                                       Style="{StaticResource MedInputStyle}"
+                                       AutomationId="register_confirm_password_entry"/>
+                                <Button Grid.Column="2"
+                                        Text="{Binding IsConfirmPasswordVisible, Converter={StaticResource BoolToEyeTextConverter}}"
+                                        Command="{Binding ToggleConfirmPasswordVisibilityCommand}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        FontSize="13" Padding="4,0" WidthRequest="36"
+                                        AutomationId="toggle_confirm_password_btn"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding ConfirmPasswordError}"
+                               Style="{StaticResource ErrorLabelStyle}"
+                               IsVisible="{Binding HasConfirmPasswordError}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Strength indicator password -->
+                    <VerticalStackLayout IsVisible="{Binding HasPasswordStrengthInfo}" Spacing="4">
+                        <Label Text="{Binding PasswordStrengthText}"
+                               TextColor="{Binding PasswordStrengthColor}"
+                               FontSize="11"/>
+                        <ProgressBar Progress="{Binding PasswordStrengthScore}"
+                                     ProgressColor="{Binding PasswordStrengthColor}"
+                                     HeightRequest="3"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ════════════════════════════════════
+                 SEKSI 2 — PILIH PERAN
+                 ════════════════════════════════════ -->
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="12">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="②" TextColor="{StaticResource AccentCyan}" FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="PERAN PENGGUNA" Style="{StaticResource SectionLabelStyle}" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Card Admin -->
+                    <Border
+                        BackgroundColor="{Binding IsAdminRole, Converter={StaticResource BoolToRoleBgConverter}}"
+                        Stroke="{Binding IsAdminRole, Converter={StaticResource BoolToRoleBorderConverter}}"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="14,12">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <Border BackgroundColor="#1A2F4A" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    WidthRequest="44" HeightRequest="44">
+                                <Label Text="👨‍⚕️" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <HorizontalStackLayout Spacing="8">
+                                    <RadioButton IsChecked="{Binding IsAdminRole}"
+                                                 Style="{StaticResource RoleRadioStyle}"
+                                                 AutomationId="role_admin_radio"
+                                                 VerticalOptions="Center"/>
+                                    <Label Text="Admin — Tenaga Medis / Peneliti"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           FontSize="14" FontAttributes="Bold"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                                <Label Text="Kelola data pasien, konfigurasi sensor, analisis threshold"
+                                       TextColor="{StaticResource TextSecondary}" FontSize="11"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Card User/Pasien -->
+                    <Border
+                        BackgroundColor="{Binding IsUserRole, Converter={StaticResource BoolToRoleBgConverter}}"
+                        Stroke="{Binding IsUserRole, Converter={StaticResource BoolToRoleBorderConverter}}"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="14,12">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <Border BackgroundColor="#1A2F4A" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    WidthRequest="44" HeightRequest="44">
+                                <Label Text="🛏️" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <HorizontalStackLayout Spacing="8">
+                                    <RadioButton IsChecked="{Binding IsUserRole}"
+                                                 Style="{StaticResource RoleRadioStyle}"
+                                                 AutomationId="role_user_radio"
+                                                 VerticalOptions="Center"/>
+                                    <Label Text="User — Pasien / Subjek Pantau"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           FontSize="14" FontAttributes="Bold"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                                <Label Text="Pantau data SpO₂ &amp; Heart Rate Anda secara real-time"
+                                       TextColor="{StaticResource TextSecondary}" FontSize="11"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ════════════════════════════════════
+                 SEKSI 3 — FACE RECOGNITION SIMULASI
+                 ════════════════════════════════════ -->
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="③" TextColor="{StaticResource AccentCyan}" FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="VERIFIKASI BIOMETRIK" Style="{StaticResource SectionLabelStyle}" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Info box -->
+                    <Border BackgroundColor="#0D1B2E"
+                            Stroke="{StaticResource MedBlueBright}"
+                            StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="14,10">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="ℹ" TextColor="{StaticResource MedBlueLight}"
+                                   FontSize="16" VerticalOptions="Start"/>
+                            <Label Text="Mode simulasi aktif. Pada implementasi nyata, kamera perangkat akan terbuka dan mengekstrak 128-dimensi face embedding."
+                                   TextColor="{StaticResource TextSecondary}" FontSize="11"
+                                   LineBreakMode="WordWrap" HorizontalOptions="Fill"/>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <!-- Camera Simulation Panel -->
+                    <Border BackgroundColor="#050D1A"
+                            Stroke="{Binding FaceScanRingColor}"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="12">
+
+                            <!-- Label mode kamera -->
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                                <Ellipse WidthRequest="8" HeightRequest="8"
+                                         Fill="{Binding FaceScanRingColor}"
+                                         VerticalOptions="Center"/>
+                                <Label Text="{Binding CameraStatusLabel}"
+                                       TextColor="{Binding FaceScanRingColor}"
+                                       FontSize="11" FontAttributes="Bold"
+                                       CharacterSpacing="2" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+
+                            <!-- Viewfinder Nyata -->
+                            <Grid WidthRequest="200" HeightRequest="200" HorizontalOptions="Center">
+                                <!-- Lingkaran putus-putus pembatas (sebagai overlay) -->
+                                <Ellipse WidthRequest="200" HeightRequest="200"
+                                         Fill="Transparent"
+                                         Stroke="{Binding FaceScanRingColor}"
+                                         StrokeThickness="2" StrokeDashArray="10,5"
+                                         HorizontalOptions="Center" VerticalOptions="Center"
+                                         ZIndex="1"/>
+                                
+                                <!-- Lingkaran masking (area wajah di tengah) -->
+                                <Border Stroke="{Binding FaceScanRingColor}"
+                                        StrokeThickness="2"
+                                        StrokeShape="RoundRectangle 100"
+                                        WidthRequest="180" HeightRequest="180"
+                                        HorizontalOptions="Center" VerticalOptions="Center"
+                                        BackgroundColor="Transparent">
+                                        <toolkit:CameraView 
+                                            x:Name="faceCamera"
+                                            WidthRequest="180" HeightRequest="180"
+                                            IsVisible="{Binding IsCameraActive}"
+                                            ZIndex="0" />
+                                </Border>
+
+                                <!-- State Placeholder ketika Idle atau Berhasil -->
+                                <Border IsVisible="{Binding IsCameraActive, Converter={StaticResource InvertBoolConverter}}"
+                                        BackgroundColor="#030A14"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 90"
+                                        WidthRequest="180" HeightRequest="180"
+                                        HorizontalOptions="Center" VerticalOptions="Center" ZIndex="2">
+                                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="6">
+                                        <Label FontSize="44" HorizontalTextAlignment="Center">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding FaceScanStatus}" Value="Idle">
+                                                    <Setter Property="Text" Value="👤"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding FaceScanStatus}" Value="Scanning">
+                                                    <Setter Property="Text" Value="📷"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding FaceScanStatus}" Value="FaceDetected">
+                                                    <Setter Property="Text" Value="🔍"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding FaceScanStatus}" Value="Success">
+                                                    <Setter Property="Text" Value="✅"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding FaceScanStatus}" Value="Failed">
+                                                    <Setter Property="Text" Value="❌"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Corner markers -->
+                                <BoxView WidthRequest="24" HeightRequest="3" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="Start" VerticalOptions="Start" Margin="30,30,0,0" ZIndex="2"/>
+                                <BoxView WidthRequest="3" HeightRequest="24" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="Start" VerticalOptions="Start" Margin="30,30,0,0" ZIndex="2"/>
+                                <BoxView WidthRequest="24" HeightRequest="3" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="End" VerticalOptions="Start" Margin="0,30,30,0" ZIndex="2"/>
+                                <BoxView WidthRequest="3" HeightRequest="24" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="End" VerticalOptions="Start" Margin="0,30,30,0" ZIndex="2"/>
+                                <BoxView WidthRequest="24" HeightRequest="3" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="Start" VerticalOptions="End" Margin="30,0,0,30" ZIndex="2"/>
+                                <BoxView WidthRequest="3" HeightRequest="24" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="Start" VerticalOptions="End" Margin="30,0,0,30" ZIndex="2"/>
+                                <BoxView WidthRequest="24" HeightRequest="3" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="End" VerticalOptions="End" Margin="0,0,30,30" ZIndex="2"/>
+                                <BoxView WidthRequest="3" HeightRequest="24" BackgroundColor="{Binding FaceScanRingColor}"
+                                         HorizontalOptions="End" VerticalOptions="End" Margin="0,0,30,30" ZIndex="2"/>
+                            </Grid>
+
+                            <!-- Progress bar simulasi scan -->
+                            <VerticalStackLayout Spacing="4" WidthRequest="220" HorizontalOptions="Center">
+                                <ProgressBar
+                                    Progress="{Binding FaceScanProgress}"
+                                    ProgressColor="{Binding FaceScanRingColor}"
+                                    BackgroundColor="#1E3550"
+                                    HeightRequest="5"/>
+                                <Label Text="{Binding FaceScanProgressText}"
+                                       TextColor="{StaticResource TextMuted}"
+                                       FontSize="10" HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Status pesan scan -->
+                    <Label Text="{Binding FaceScanMessage}"
+                           TextColor="{Binding IsFaceScanComplete, Converter={StaticResource BoolToScanMsgColorConverter}}"
+                           FontSize="12" HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap"/>
+
+                    <!-- Tombol Scan -->
+                    <Button Text="{Binding FaceScanButtonText}"
+                            Command="{Binding StartFaceScanCommand}"
+                            Style="{StaticResource ScanButtonStyle}"
+                            AutomationId="start_face_scan_btn"/>
+
+                    <!-- Indikator wajib -->
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                        <Label Text="⚠" TextColor="{StaticResource WarnYellow}" FontSize="12"/>
+                        <Label Text="Wajib scan wajah sebelum mendaftar"
+                               TextColor="{StaticResource WarnYellow}" FontSize="11"
+                               IsVisible="{Binding IsFaceScanComplete, Converter={StaticResource InvertBoolConverter}}"/>
+                        <Label Text="✅ Wajah berhasil terverifikasi"
+                               TextColor="{StaticResource StatusGreen}" FontSize="11"
+                               IsVisible="{Binding IsFaceScanComplete}"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ════════════════════════════════════
+                 STATUS GLOBAL + TOMBOL DAFTAR
+                 ════════════════════════════════════ -->
+
+            <!-- Error message -->
+            <Border IsVisible="{Binding HasError}"
+                    BackgroundColor="#2A0A10"
+                    Stroke="{StaticResource AlertRed}"
+                    StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="16,12">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="⛔" FontSize="16"/>
+                    <Label Text="{Binding StatusMessage}"
+                           TextColor="{StaticResource AlertRed}"
+                           FontSize="13" VerticalOptions="Center" HorizontalOptions="Fill"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Success message -->
+            <Border IsVisible="{Binding HasSuccess}"
+                    BackgroundColor="#0A2A1A"
+                    Stroke="{StaticResource StatusGreen}"
+                    StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="16,12">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="✅" FontSize="16"/>
+                    <Label Text="{Binding StatusMessage}"
+                           TextColor="{StaticResource StatusGreen}"
+                           FontSize="13" VerticalOptions="Center" HorizontalOptions="Fill"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Tombol DAFTAR -->
+            <Button Text="BUAT AKUN"
+                    Command="{Binding RegisterCommand}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertBoolConverter}}"
+                    AutomationId="register_submit_btn"/>
+
+            <!-- Loading -->
+            <VerticalStackLayout IsVisible="{Binding IsBusy}" HorizontalOptions="Center" Spacing="8">
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   Color="{StaticResource AccentCyan}"
+                                   WidthRequest="32" HeightRequest="32"
+                                   HorizontalOptions="Center"/>
+                <Label Text="Mendaftarkan akun Anda..."
+                       TextColor="{StaticResource TextSecondary}"
+                       FontSize="12" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <BoxView Style="{StaticResource DividerStyle}" Opacity="0.5"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label Text="Sudah punya akun?"
+                       TextColor="{StaticResource TextSecondary}" FontSize="14" VerticalOptions="Center"/>
+                <Label Text="Masuk di sini"
+                       Style="{StaticResource LinkLabelStyle}"
+                       AutomationId="go_to_login_link">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToLoginCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+            <Label Text="Hypoxia Monitor v1.0  ·  SpO₂ &amp; HR Thresholding Research"
+                   TextColor="{StaticResource TextMuted}" FontSize="10"
+                   HorizontalTextAlignment="Center" Margin="0,8,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

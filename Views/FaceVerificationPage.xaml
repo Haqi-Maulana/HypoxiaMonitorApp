@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:HypoxiaMonitor.ViewModels"
+             x:Class="HypoxiaMonitor.Views.FaceVerificationPage"
+             Title="Verifikasi Wajah"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <!-- Background Gradient -->
+        <Border StrokeThickness="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0A111A" Offset="0.0" />
+                    <GradientStop Color="#050D1A" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- Main Content -->
+        <VerticalStackLayout Spacing="32" VerticalOptions="Center" HorizontalOptions="Center" Padding="24">
+
+            <!-- Title & Subtitle -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="2-Step Verification" 
+                       TextColor="{StaticResource AccentCyan}" 
+                       FontSize="20" FontAttributes="Bold" 
+                       HorizontalTextAlignment="Center" />
+                <Label Text="Verifikasi wajah Anda untuk melanjutkan ke Dashboard." 
+                       TextColor="{StaticResource TextSecondary}" 
+                       FontSize="14" 
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- Kamera & Animasi (Sama dengan register/login sebelumnya) -->
+            <Border Style="{StaticResource CardStyle}" Padding="24" BackgroundColor="#0D1624">
+                <VerticalStackLayout Spacing="24">
+                    
+                    <Grid HeightRequest="220" WidthRequest="220" HorizontalOptions="Center">
+                        <!-- Camera Viewfeed -->
+                        <toolkit:CameraView 
+                            x:Name="VerificationCameraView"
+                            Grid.ZIndex="0"
+                            CameraFlashMode="Off"
+                            WidthRequest="200" 
+                            HeightRequest="200"
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center"
+                            IsVisible="{Binding IsFaceScanning}" />
+
+                        <!-- Circular Mask -->
+                        <Border Grid.ZIndex="1" 
+                                WidthRequest="220" HeightRequest="220" 
+                                StrokeThickness="6" Stroke="{Binding FaceScanRingColor}" 
+                                StrokeShape="RoundRectangle 110" 
+                                BackgroundColor="Transparent" />
+
+                        <!-- Icon Placeholder ketika kamera mati -->
+                        <Image Source="{Binding FaceScanIconSource}" 
+                               IsVisible="{Binding IsFaceScanning, Converter={StaticResource InvertBoolConverter}}"
+                               WidthRequest="80" HeightRequest="80" 
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Opacity="0.8" />
+                    </Grid>
+
+                    <Label Text="{Binding FaceStatusMessage}" 
+                           TextColor="{Binding FaceScanRingColor}"
+                           FontSize="16" FontAttributes="Bold"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Buttons -->
+            <VerticalStackLayout Spacing="16" WidthRequest="250" HorizontalOptions="Center">
+                <Button Text="Mulai Scan Wajah"
+                        Command="{Binding StartVerificationCommand}"
+                        IsVisible="{Binding IsFaceScanning, Converter={StaticResource InvertBoolConverter}}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        HeightRequest="56" />
+
+                <Button Text="Batalkan &amp; Logout"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource TextMuted}"
+                        FontSize="14" FontAttributes="Bold"
+                        HeightRequest="40" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

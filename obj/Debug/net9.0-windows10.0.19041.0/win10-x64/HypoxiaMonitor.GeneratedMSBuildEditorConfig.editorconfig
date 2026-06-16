@@ -1,0 +1,89 @@
+is_global = true
+build_property.TargetFramework = net9.0-windows10.0.19041.0
+build_property.TargetPlatformMinVersion = 10.0.17763.0
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 9A19103F-16F7-4668-BE54-9A1E7A4F7556
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = HypoxiaMonitor
+build_property.ProjectDir = C:\Users\Haqi\.gemini\antigravity\scratch\HypoxiaMonitorApp\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTAotOptimizerEnabled = true
+build_property.CsWinRTAotExportsEnabled = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptIn = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptOut = 
+build_property.CsWinRTCcwLookupTableGeneratorEnabled = true
+build_property.CsWinRTMergeReferencedActivationFactories = 
+build_property.CsWinRTAotWarningLevel = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Resources/Styles/MedicalColors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Resources.Styles.MedicalColors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\MedicalColors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\MedicalColors.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Resources/Styles/MedicalStyles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Resources.Styles.MedicalStyles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\MedicalStyles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\MedicalStyles.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Views/DashboardAdminPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Views.DashboardAdminPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\DashboardAdminPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\DashboardAdminPage.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Views/DashboardPatientPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Views.DashboardPatientPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\DashboardPatientPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\DashboardPatientPage.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Views/FaceVerificationPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Views.FaceVerificationPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\FaceVerificationPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\FaceVerificationPage.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Views/LoginPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Views.LoginPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\LoginPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\LoginPage.xaml
+
+[C:/Users/Haqi/.gemini/antigravity/scratch/HypoxiaMonitorApp/Views/RegisterPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = HypoxiaMonitor.Views.RegisterPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\RegisterPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\RegisterPage.xaml

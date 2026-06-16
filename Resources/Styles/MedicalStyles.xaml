@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- =============================================================================
+     MedicalStyles.xaml (Fixed - Windows-compatible)
+     
+     FIX UTAMA:
+     InputContainerStyle sebelumnya menggunakan Border+StrokeShape yang menyebabkan
+     bug hit-testing di Windows MAUI: Entry di dalam Border rounded corners tidak
+     bisa diklik/diketik. Diganti dengan Frame yang lebih stabil.
+     ============================================================================= -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== LABEL STYLES ===== -->
+
+    <Style x:Key="AppTitleStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{StaticResource AccentCyan}"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="CharacterSpacing" Value="3"/>
+    </Style>
+
+    <Style x:Key="AppSubtitleStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="CharacterSpacing" Value="2"/>
+    </Style>
+
+    <Style x:Key="SectionLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}"/>
+        <Setter Property="CharacterSpacing" Value="1.5"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+
+    <Style x:Key="ErrorLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="TextColor" Value="{StaticResource AlertRed}"/>
+        <Setter Property="Margin" Value="4,2,0,0"/>
+    </Style>
+
+    <Style x:Key="LinkLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource AccentCyan}"/>
+        <Setter Property="TextDecorations" Value="Underline"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ===== ENTRY STYLE =====
+         FIX: Hapus HeightRequest dari Entry, biarkan ukurannya natural.
+         HeightRequest yang kaku menyebabkan entry terpotong di dalam container.
+    -->
+    <Style x:Key="MedInputStyle" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+    </Style>
+
+    <!-- ===== CARD / PANEL STYLES ===== -->
+
+    <Style x:Key="CardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardGradient}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="Stroke" Value="{StaticResource BorderDefault}"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 16"/>
+        <Setter Property="Padding" Value="20"/>
+    </Style>
+
+    <!-- INPUT CONTAINER: menggunakan Frame (lebih stabil di Windows vs Border+StrokeShape)
+         Frame mendukung CornerRadius native Windows tanpa masalah hit-testing -->
+    <Style x:Key="InputContainerStyle" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource BgInput}"/>
+        <Setter Property="BorderColor" Value="{StaticResource BorderDefault}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="HasShadow" Value="False"/>
+        <Setter Property="MinimumHeightRequest" Value="52"/>
+    </Style>
+
+    <Style x:Key="InputContainerActiveStyle" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource BgInput}"/>
+        <Setter Property="BorderColor" Value="{StaticResource BorderActive}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="HasShadow" Value="False"/>
+        <Setter Property="MinimumHeightRequest" Value="52"/>
+    </Style>
+
+    <!-- ===== BUTTON STYLES ===== -->
+
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource CyanGradient}"/>
+        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="HeightRequest" Value="54"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="CharacterSpacing" Value="1"/>
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="{StaticResource AccentCyan}" Offset="0,4" Radius="20" Opacity="0.4"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="TextColor" Value="{StaticResource AccentCyan}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="HeightRequest" Value="50"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="BorderColor" Value="{StaticResource AccentCyan}"/>
+        <Setter Property="BorderWidth" Value="1.5"/>
+    </Style>
+
+    <Style x:Key="ScanButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource BlueGradient}"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="HeightRequest" Value="50"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="{StaticResource MedBlueBright}" Offset="0,3" Radius="15" Opacity="0.5"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GhostButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="HeightRequest" Value="44"/>
+        <Setter Property="CornerRadius" Value="12"/>
+    </Style>
+
+    <!-- ===== DIVIDER ===== -->
+    <Style x:Key="DividerStyle" TargetType="BoxView">
+        <Setter Property="BackgroundColor" Value="{StaticResource BorderDefault}"/>
+        <Setter Property="HeightRequest" Value="1"/>
+        <Setter Property="HorizontalOptions" Value="Fill"/>
+    </Style>
+
+    <!-- ===== RADIO BUTTON ===== -->
+    <Style x:Key="RoleRadioStyle" TargetType="RadioButton">
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+    </Style>
+
+</ResourceDictionary>

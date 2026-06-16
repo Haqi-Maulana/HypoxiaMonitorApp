@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- =============================================================================
+     HypoxiaMonitor - MedicalColors.xaml
+     Resource Dictionary: Palet Warna Tema Cyber-Med/IoT
+     
+     Filosofi Warna:
+     - Deep Navy (#0A1628): Background utama - Menciptakan nuansa profesional medis
+     - Cyan (#00D4FF): Aksen teknologi - Merepresentasikan sinyal digital sensor
+     - Merah (#FF1744): Alert hipoksia - Warna peringatan universal medis
+     - Hijau (#00E676): Status normal/sukses - Indikator kondisi sehat
+     ============================================================================= -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== WARNA UTAMA - Background & Surface ===== -->
+    <Color x:Key="BgPrimary">#0A1628</Color>
+    <Color x:Key="BgSecondary">#0F1F3A</Color>
+    <Color x:Key="BgTertiary">#152845</Color>
+    <Color x:Key="BgCard">#1A2F4A</Color>
+    <Color x:Key="BgInput">#0D1E35</Color>
+
+    <!-- ===== AKSEN CYAN - Teknologi & Interaktif ===== -->
+    <Color x:Key="AccentCyan">#00D4FF</Color>
+    <Color x:Key="AccentCyanDim">#0097B8</Color>
+    <Color x:Key="AccentCyanGlow">#1AFFFFFF</Color>
+
+    <!-- ===== BIRU MEDIS - Primary Actions ===== -->
+    <Color x:Key="MedBlue">#1565C0</Color>
+    <Color x:Key="MedBlueBright">#2979FF</Color>
+    <Color x:Key="MedBlueLight">#4FC3F7</Color>
+
+    <!-- ===== MERAH - Peringatan Hipoksia ===== -->
+    <Color x:Key="AlertRed">#FF1744</Color>
+    <Color x:Key="AlertRedDim">#C62828</Color>
+    <Color x:Key="AlertOrange">#FF6D00</Color>
+
+    <!-- ===== HIJAU - Status Normal/Sukses ===== -->
+    <Color x:Key="StatusGreen">#00E676</Color>
+    <Color x:Key="StatusGreenDim">#00897B</Color>
+
+    <!-- ===== KUNING - Peringatan Ringan ===== -->
+    <Color x:Key="WarnYellow">#FFD600</Color>
+
+    <!-- ===== TEKS ===== -->
+    <Color x:Key="TextPrimary">#EAECEF</Color>
+    <Color x:Key="TextSecondary">#7B9BB5</Color>
+    <Color x:Key="TextMuted">#455A73</Color>
+    <Color x:Key="TextOnAccent">#0A1628</Color>
+
+    <!-- ===== BORDER & DIVIDER ===== -->
+    <Color x:Key="BorderDefault">#1E3550</Color>
+    <Color x:Key="BorderActive">#00D4FF</Color>
+    <Color x:Key="BorderError">#FF1744</Color>
+
+    <!-- ===== GRADIENT BRUSHES ===== -->
+    <LinearGradientBrush x:Key="BackgroundGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#0A1628" Offset="0.0"/>
+        <GradientStop Color="#0F1F3A" Offset="0.5"/>
+        <GradientStop Color="#0A1628" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CyanGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#00D4FF" Offset="0.0"/>
+        <GradientStop Color="#0097B8" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BlueGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1565C0" Offset="0.0"/>
+        <GradientStop Color="#2979FF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CardGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A2F4A" Offset="0.0"/>
+        <GradientStop Color="#152845" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="RedAlertGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF1744" Offset="0.0"/>
+        <GradientStop Color="#C62828" Offset="1.0"/>
+    </LinearGradientBrush>
+
+</ResourceDictionary>

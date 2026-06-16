@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- =============================================================================
+     LoginPage.xaml (Fixed - Border input → Frame, Windows-compatible)
+     ============================================================================= -->
+<ContentPage
+    x:Class="HypoxiaMonitor.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HypoxiaMonitor.ViewModels"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource BgPrimary}">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <Grid RowDefinitions="Auto,*,Auto">
+
+            <!-- Dekorasi background -->
+            <AbsoluteLayout Grid.RowSpan="3" InputTransparent="True">
+                <Ellipse AbsoluteLayout.LayoutBounds="-80,-80,250,250" AbsoluteLayout.LayoutFlags="None"
+                         Fill="Transparent" Stroke="#0D2D47" StrokeThickness="1"/>
+                <Ellipse AbsoluteLayout.LayoutBounds="-55,-55,200,200" AbsoluteLayout.LayoutFlags="None"
+                         Fill="Transparent" Stroke="#0A2438" StrokeThickness="0.5"/>
+            </AbsoluteLayout>
+
+            <!-- ═══ HEADER ═══ -->
+            <VerticalStackLayout Grid.Row="0" Padding="30,64,30,20" Spacing="8">
+                <Border
+                    BackgroundColor="#0F2540"
+                    Stroke="{StaticResource AccentCyan}"
+                    StrokeThickness="1.5"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="84" HeightRequest="84"
+                    HorizontalOptions="Center">
+                    <Grid>
+                        <Ellipse WidthRequest="50" HeightRequest="50"
+                                 Fill="{StaticResource AccentCyan}" Opacity="0.08"
+                                 HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Text="♥ O₂" TextColor="{StaticResource AccentCyan}"
+                               FontSize="24" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+                <Label Text="HYPOXIA MONITOR" Style="{StaticResource AppTitleStyle}" Margin="0,10,0,0"/>
+                <Label Text="SpO₂  ·  Heart Rate  ·  Thresholding Detection"
+                       Style="{StaticResource AppSubtitleStyle}"/>
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8" Margin="0,8,0,0">
+                    <BoxView Style="{StaticResource DividerStyle}" VerticalOptions="Center"/>
+                    <Ellipse WidthRequest="5" HeightRequest="5" Fill="{StaticResource AccentCyan}" VerticalOptions="Center"/>
+                    <BoxView Grid.Column="2" Style="{StaticResource DividerStyle}" VerticalOptions="Center"/>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- ═══ FORM LOGIN ═══ -->
+            <VerticalStackLayout Grid.Row="1" Padding="24,0" Spacing="16">
+
+                <!-- Kartu form email/password -->
+                <Border Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="MASUK KE AKUN" Style="{StaticResource SectionLabelStyle}"/>
+
+                        <!-- Input Email - menggunakan Frame (fix Windows hit-test bug) -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Email" Style="{StaticResource SectionLabelStyle}"/>
+                            <Frame Style="{StaticResource InputContainerStyle}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <Label Text="✉" TextColor="{StaticResource TextSecondary}"
+                                           FontSize="16" VerticalOptions="Center"/>
+                                    <Entry Grid.Column="1"
+                                           Placeholder="dokter@rumahsakit.id"
+                                           Text="{Binding Email}"
+                                           Keyboard="Email" ReturnType="Next"
+                                           Style="{StaticResource MedInputStyle}"
+                                           AutomationId="login_email_entry"/>
+                                </Grid>
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- Input Password -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Password" Style="{StaticResource SectionLabelStyle}"/>
+                            <Frame Style="{StaticResource InputContainerStyle}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Label Text="🔒" TextColor="{StaticResource TextSecondary}"
+                                           FontSize="15" VerticalOptions="Center"/>
+                                    <Entry Grid.Column="1"
+                                           Placeholder="Password Anda"
+                                           Text="{Binding Password}"
+                                           IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertBoolConverter}}"
+                                           ReturnType="Done"
+                                           Style="{StaticResource MedInputStyle}"
+                                           AutomationId="login_password_entry"/>
+                                    <Button Grid.Column="2"
+                                            Text="{Binding IsPasswordVisible, Converter={StaticResource BoolToEyeTextConverter}}"
+                                            Command="{Binding TogglePasswordVisibilityCommand}"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource TextSecondary}"
+                                            FontSize="13" Padding="4,0"
+                                            WidthRequest="36"
+                                            AutomationId="toggle_password_btn"/>
+                                </Grid>
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- Pesan Error -->
+                        <Label Text="{Binding StatusMessage}"
+                               IsVisible="{Binding HasError}"
+                               TextColor="{StaticResource AlertRed}"
+                               FontSize="12" HorizontalTextAlignment="Center"/>
+
+                        <!-- Tombol Login -->
+                        <Button Text="MASUK"
+                                Command="{Binding LoginCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                IsEnabled="{Binding IsBusy, Converter={StaticResource InvertBoolConverter}}"
+                                AutomationId="login_submit_btn"
+                                Margin="0,4,0,0"/>
+
+                        <!-- Loading -->
+                        <VerticalStackLayout IsVisible="{Binding IsBusy}" HorizontalOptions="Center" Spacing="6">
+                            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                               Color="{StaticResource AccentCyan}"
+                                               WidthRequest="28" HeightRequest="28"
+                                               HorizontalOptions="Center"/>
+                            <Label Text="Mengautentikasi..." TextColor="{StaticResource TextSecondary}"
+                                   FontSize="11" HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>            <!-- ═══ FOOTER - Link Register ═══ -->
+            <VerticalStackLayout Grid.Row="2" Padding="24,12,24,40" Spacing="12">
+                <Label Text="🔴 SpO₂  ·  ❤️ Heart Rate  ·  🌡 Thresholding"
+                       TextColor="{StaticResource TextMuted}" FontSize="11"
+                       HorizontalTextAlignment="Center"/>
+                <BoxView Style="{StaticResource DividerStyle}" Opacity="0.5"/>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="Belum punya akun?"
+                           TextColor="{StaticResource TextSecondary}" FontSize="14"
+                           VerticalOptions="Center"/>
+                    <Label Text="Daftar di sini"
+                           Style="{StaticResource LinkLabelStyle}"
+                           AutomationId="go_to_register_link">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToRegisterCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
